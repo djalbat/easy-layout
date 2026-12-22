@@ -1,15 +1,14 @@
 "use strict";
 
-const express = require("express");
+const { App, StaticRouter } = require("subservience"),
+      { createLiveReloadHandler } = require("lively-cli");
 
-const { createLiveReloadHandler } = require("lively-cli");
-
-const server = express(), ///
-      staticRouter = express.static("."),
+const app = new App(),
+      staticRouter = new StaticRouter("."),
       liveReloadHandler = createLiveReloadHandler("./example.js");
 
-server.use(staticRouter);
+app.use(staticRouter);
 
-server.get("/live-reload", liveReloadHandler);
+app.get("/live-reload", liveReloadHandler);
 
-server.listen(8888);
+app.listen(8888);
